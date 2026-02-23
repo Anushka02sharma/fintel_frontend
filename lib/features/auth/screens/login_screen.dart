@@ -5,6 +5,7 @@ import '../../../../core/widgets/glass_card.dart';
 import '../../main_navigation_screen.dart';
 import 'register_screen.dart';
 import '../../../../core/services/auth_service.dart';
+import '../widgets/google_sign_in_button.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -17,6 +18,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isLoading = false;
+  bool _isGoogleLoading = false;
 
   void _handleLogin() async {
     setState(() => _isLoading = true);
@@ -30,6 +32,31 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
     setState(() => _isLoading = false);
+    if (mounted) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const MainNavigationScreen()),
+      );
+    }
+  }
+
+  void _handleGoogleLogin() async {
+    setState(() => _isGoogleLoading = true);
+    try {
+      final credential = await authService.signInWithGoogle();
+      if (credential == null) {
+        // User canceled
+        setState(() => _isGoogleLoading = false);
+        return;
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString().replaceAll('Exception: ', ''))));
+        setState(() => _isGoogleLoading = false);
+      }
+      return;
+    }
+    setState(() => _isGoogleLoading = false);
     if (mounted) {
       Navigator.pushReplacement(
         context,
@@ -116,6 +143,33 @@ class _LoginScreenState extends State<LoginScreen> {
                         label: 'Log In',
                         onPressed: _handleLogin,
                         isLoading: _isLoading,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    // Divider
+                    Row(
+                      children: [
+                        Expanded(child: Divider(color: isDark ? Colors.white10 : Colors.black12)),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Text(
+                            'OR',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: isDark ? Colors.white24 : Colors.black26,
+                            ),
+                          ),
+                        ),
+                        Expanded(child: Divider(color: isDark ? Colors.white10 : Colors.black12)),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    SizedBox(
+                      width: double.infinity,
+                      child: GoogleSignInButton(
+                        onPressed: _handleGoogleLogin,
+                        isLoading: _isGoogleLoading,
                       ),
                     ),
                   ],

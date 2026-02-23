@@ -5,13 +5,23 @@ import 'core/theme/colors.dart';
 import 'core/theme/typography.dart';
 import 'features/onboarding/screens/onboarding_screen.dart';
 
+import 'package:provider/provider.dart';
+import 'core/providers/portfolio_provider.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
   
-  runApp(const FintelApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => PortfolioProvider()),
+      ],
+      child: const FintelApp(),
+    ),
+  );
 }
 
 class FintelApp extends StatelessWidget {

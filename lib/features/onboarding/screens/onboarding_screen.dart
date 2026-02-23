@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/colors.dart';
-import '../../../../core/widgets/primary_button.dart';
 import '../../auth/screens/login_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -58,16 +57,58 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Scaffold(
+      backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
       body: SafeArea(
         child: Column(
           children: [
-            // Skip button
-            Align(
-              alignment: Alignment.topRight,
-              child: TextButton(
-                onPressed: _completeOnboarding,
-                child: Text('Skip', style: TextStyle(color: AppColors.textMutedLight)),
+            // Top Bar with Skip Button
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Icon(Icons.insights, color: Colors.white, size: 20),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Fintel',
+                        style: theme.textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                  TextButton(
+                    onPressed: _completeOnboarding,
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.textMutedLight,
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(50, 30),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: Text(
+                      'SKIP',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             
@@ -83,39 +124,133 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 itemCount: _onboardingData.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.all(40.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        // Temporary Icon representation
+                        // Illustration Container
                         Container(
-                          height: 120,
-                          width: 120,
-                          decoration: BoxDecoration(
-                            color: AppColors.primary.withValues(alpha: 0.1),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            _getIconData(_onboardingData[index]['icon']!),
-                            size: 60,
-                            color: AppColors.primary,
+                          width: double.infinity,
+                          constraints: const BoxConstraints(maxWidth: 320),
+                          child: AspectRatio(
+                            aspectRatio: 1,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: isDark ? AppColors.primary.withValues(alpha: 0.1) : AppColors.primary.withValues(alpha: 0.05),
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: AppColors.primary.withValues(alpha: 0.2),
+                                ),
+                              ),
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  // Abstract Gradient Background
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      gradient: LinearGradient(
+                                        begin: Alignment.bottomLeft,
+                                        end: Alignment.topRight,
+                                        colors: [
+                                          AppColors.primary.withValues(alpha: 0.3),
+                                          Colors.transparent,
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  // Icon Content
+                                  Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        _getIconData(_onboardingData[index]['icon']!),
+                                        size: 80,
+                                        color: AppColors.primary,
+                                      ),
+                                      const SizedBox(height: 16),
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Container(
+                                            height: 4,
+                                            width: 32,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary,
+                                              borderRadius: BorderRadius.circular(4),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Container(
+                                            height: 4,
+                                            width: 16,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary.withValues(alpha: 0.3),
+                                              borderRadius: BorderRadius.circular(4),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Container(
+                                            height: 4,
+                                            width: 8,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary.withValues(alpha: 0.2),
+                                              borderRadius: BorderRadius.circular(4),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 48),
+                        const SizedBox(height: 40),
+                        
+                        // Content Section
                         Text(
                           _onboardingData[index]['title']!,
-                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
+                          style: theme.textTheme.displayLarge?.copyWith(
+                            fontSize: 30,
+                            height: 1.1,
+                            letterSpacing: -0.5,
                           ),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 16),
-                        Text(
-                          _onboardingData[index]['description']!,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: AppColors.textMutedLight,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: Text(
+                            _onboardingData[index]['description']!,
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              color: isDark ? AppColors.textMutedDark : AppColors.textMutedLight,
+                              height: 1.6,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 40),
+                        
+                        // Progress Indicator
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(
+                            _onboardingData.length,
+                            (idx) => Container(
+                              height: 8,
+                              width: _currentPage == idx ? 32 : 8,
+                              margin: const EdgeInsets.symmetric(horizontal: 5),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: _currentPage == idx 
+                                    ? AppColors.primary 
+                                    : (isDark ? AppColors.surfaceDark : Colors.grey.shade300),
+                              ),
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -124,24 +259,48 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
             
-            // Indicators and buttons
+            // Footer Action
             Padding(
-              padding: const EdgeInsets.all(24.0),
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 48),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(
-                      _onboardingData.length,
-                      (index) => buildDot(index, context),
+                  Container(
+                    width: double.infinity,
+                    constraints: const BoxConstraints(maxWidth: 500),
+                    child: ElevatedButton(
+                      onPressed: _nextPage,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        elevation: 8,
+                        shadowColor: AppColors.primary.withValues(alpha: 0.4),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            _currentPage == _onboardingData.length - 1 ? 'Get Started' : 'Continue',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          const Icon(Icons.arrow_forward, size: 20),
+                        ],
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    child: PrimaryButton(
-                      label: _currentPage == _onboardingData.length - 1 ? 'Get Started' : 'Next',
-                      onPressed: _nextPage,
+                  const SizedBox(height: 24),
+                  Text(
+                    'STEP ${_currentPage + 1} OF ${_onboardingData.length}',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: isDark ? AppColors.textMutedDark : AppColors.textMutedLight,
                     ),
                   ),
                 ],
@@ -154,24 +313,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   IconData _getIconData(String name) {
-    switch(name) {
+    switch (name) {
       case 'school': return Icons.school;
       case 'psychology': return Icons.psychology;
       case 'shield': return Icons.shield;
       case 'groups': return Icons.groups;
       default: return Icons.info;
     }
-  }
-
-  Container buildDot(int index, BuildContext context) {
-    return Container(
-      height: 8,
-      width: _currentPage == index ? 24 : 8,
-      margin: const EdgeInsets.only(right: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        color: _currentPage == index ? AppColors.primary : AppColors.primary.withValues(alpha: 0.2),
-      ),
-    );
   }
 }
