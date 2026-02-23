@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "897504638771",
+    "project_id": "fintel-fe7bc",
+    "storage_bucket": "fintel-fe7bc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:897504638771:android:a67d28fdc2b4f0063eb046",
+        "android_client_info": {
+          "package_name": "com.example.fintel"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "897504638771-6b2oenhen3usbc8qep3a1ep144f8av5b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8GqGR6ro3ZNfaHs_UMzxsPpcbfZIU4YA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "897504638771-6b2oenhen3usbc8qep3a1ep144f8av5b.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "897504638771-9ffss8dlgcb33dt5nr3d3rk2vddvld2j.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.fintel"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:897504638771:android:fabe5e96ba509d363eb046",
+        "android_client_info": {
+          "package_name": "com.example.fintelnew"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "897504638771-6b2oenhen3usbc8qep3a1ep144f8av5b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8GqGR6ro3ZNfaHs_UMzxsPpcbfZIU4YA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "897504638771-6b2oenhen3usbc8qep3a1ep144f8av5b.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "897504638771-9ffss8dlgcb33dt5nr3d3rk2vddvld2j.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.fintel"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
